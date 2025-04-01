@@ -19,7 +19,7 @@ contract Base_Test is Test {
     address bob;
 
     uint256 ownerPrivateKey = 0x4646464646464646464646464646464646464646464646464646464646464646;
-    address owner            = vm.addr(ownerPrivateKey);
+    address owner           = vm.addr(ownerPrivateKey);
 
     MockERC20 wETH = new MockERC20("Wrapped Ether", "wETH", 18);
 
