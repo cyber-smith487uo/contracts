@@ -6,10 +6,10 @@ import "forge-std/Test.sol";
 import {MockERC20} from "solmate/test/utils/mocks/MockERC20.sol";
 import {ERC20}     from "solmate/tokens/ERC20.sol";
 
-import {Escrow, DepositParams} from "../src/Payments/Escrow.sol";
-import {Params}      from "../libraries/Params.sol";
-import {Deploy}      from "../script/Deploy.s.sol";
-import {Errors}      from "../libraries/Errors.sol";
+import {Escrow}        from "../src/Payments/Escrow.sol";
+import {DepositParams} from "../interface/IEscrow.sol";
+import {Deploy}        from "../script/Deploy.s.sol";
+import {Errors}        from "../libraries/Errors.sol";
 
 contract Base_Test is Test {
 
@@ -19,14 +19,14 @@ contract Base_Test is Test {
     address bob;
 
     uint256 ownerPrivateKey = 0x4646464646464646464646464646464646464646464646464646464646464646;
-    address owner            = vm.addr(ownerPrivateKey);
+    address owner           = vm.addr(ownerPrivateKey);
 
     MockERC20 wETH = new MockERC20("Wrapped Ether", "wETH", 18);
 
     function setUp() public {
         address[] memory initialWhitelistedTokens = new address[](1);
         initialWhitelistedTokens[0] = address(wETH);
-        escrow = new Deploy().deploy(owner, initialWhitelistedTokens);
+        escrow = new Deploy().deploy(owner, initialWhitelistedTokens, 0);
 
         alice = makeAddr("alice");
         bob   = makeAddr("bob");
